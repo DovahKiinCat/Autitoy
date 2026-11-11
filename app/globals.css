@@ -291,7 +291,7 @@ ul {
 }
 
 .mobile-nav-drawer.open {
-    max-height: 320px;
+    max-height: 400px;
     opacity: 1;
     pointer-events: auto;
 }
@@ -739,7 +739,213 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO 3: QUEM SOMOS
+   SEÇÃO 3: DIÁRIO DE BORDO (LOGBOOK)
+   ========================================= */
+.logbook-section {
+    position: relative;
+}
+
+.logbook-section::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(79,195,247,0.07) 0%, transparent 70%);
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.logbook-section::after {
+    content: '';
+    position: absolute;
+    bottom: 15%;
+    right: 5%;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(171,71,188,0.07) 0%, transparent 70%);
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.logbook-intro {
+    max-width: 780px;
+    margin: 0.75rem auto 0;
+    line-height: 1.7;
+}
+
+.logbook-wrapper {
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.logbook-subtitle {
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2.25rem;
+    background: var(--gradient-rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logbook-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    position: relative;
+    padding-left: 2rem;
+}
+
+.logbook-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 6px;
+    width: 2px;
+    background: var(--gradient-rainbow-soft);
+    border-radius: 2px;
+}
+
+.logbook-card {
+    position: relative;
+    text-align: left;
+    padding: 1.75rem 2rem;
+}
+
+/* Marcador circular na linha do tempo */
+.logbook-card::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 2rem;
+    transform: translateX(1px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 3px solid var(--accent-blue);
+    z-index: 2;
+}
+
+.logbook-card[data-accent="blue"] { border-left: 3px solid var(--accent-blue); }
+.logbook-card[data-accent="blue"]::before { border-color: var(--accent-blue); }
+.logbook-card[data-accent="blue"] .logbook-badge { color: var(--accent-blue); border-color: rgba(79,195,247,0.3); background: rgba(79,195,247,0.08); }
+
+.logbook-card[data-accent="green"] { border-left: 3px solid var(--accent-green); }
+.logbook-card[data-accent="green"]::before { border-color: var(--accent-green); }
+.logbook-card[data-accent="green"] .logbook-badge { color: var(--accent-green); border-color: rgba(102,187,106,0.3); background: rgba(102,187,106,0.08); }
+
+.logbook-card[data-accent="yellow"] { border-left: 3px solid var(--accent-yellow); }
+.logbook-card[data-accent="yellow"]::before { border-color: var(--accent-yellow); }
+.logbook-card[data-accent="yellow"] .logbook-badge { color: var(--accent-yellow); border-color: rgba(255,213,79,0.3); background: rgba(255,213,79,0.08); }
+
+.logbook-card[data-accent="coral"] { border-left: 3px solid var(--accent-coral); }
+.logbook-card[data-accent="coral"]::before { border-color: var(--accent-coral); }
+.logbook-card[data-accent="coral"] .logbook-badge { color: var(--accent-coral); border-color: rgba(255,112,67,0.3); background: rgba(255,112,67,0.08); }
+
+.logbook-card[data-accent="purple"] { border-left: 3px solid var(--accent-purple); }
+.logbook-card[data-accent="purple"]::before { border-color: var(--accent-purple); }
+.logbook-card[data-accent="purple"] .logbook-badge { color: var(--accent-purple); border-color: rgba(171,71,188,0.3); background: rgba(171,71,188,0.08); }
+
+.logbook-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 0.75rem;
+}
+
+.logbook-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    line-height: 1.35;
+}
+
+.logbook-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.logbook-meta strong {
+    color: var(--text-main);
+}
+
+.logbook-block {
+    margin-top: 1rem;
+}
+
+.logbook-block h5 {
+    font-family: var(--font-heading), 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.2px;
+}
+
+.logbook-block p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 0.65rem;
+}
+
+.logbook-block p:last-child {
+    margin-bottom: 0;
+}
+
+.logbook-list {
+    list-style: disc;
+    padding-left: 1.4rem;
+    margin: 0.5rem 0 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.logbook-list li {
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+}
+
+.logbook-list strong {
+    color: var(--text-main);
+}
+
+.logbook-photo-note {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--glass-border);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-yellow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* =========================================
+   SEÇÃO 4: QUEM SOMOS
    ========================================= */
 .about-section {
     position: relative;
@@ -1134,6 +1340,48 @@ footer::before {
 
     .team-card h3 {
         font-size: 0.9rem;
+    }
+
+    /* Diário de Bordo */
+    .logbook-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .logbook-timeline {
+        padding-left: 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .logbook-timeline::before {
+        left: 3px;
+    }
+
+    .logbook-card {
+        padding: 1.35rem 1.25rem;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .logbook-card::before {
+        left: -1.25rem;
+        top: 1.5rem;
+        width: 10px;
+        height: 10px;
+    }
+
+    .logbook-title {
+        font-size: 1.1rem;
+    }
+
+    .logbook-meta {
+        font-size: 0.85rem;
+        padding: 0.75rem 0.85rem;
+    }
+
+    .logbook-block p,
+    .logbook-list {
+        font-size: 0.88rem;
     }
 
     /* Quem Somos */
