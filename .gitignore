@@ -33,7 +33,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Environment files & secrets (JAMAIS subir para o git)
+# Environment files & secrets
 .env
 .env.*
 .env*.local
